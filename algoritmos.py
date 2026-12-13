@@ -30,3 +30,6 @@ def fifo(entrada: list) -> int:
             page_faults += 1
 
     return page_faults
+
+def lru(entrada: list) -> list:
+   ; 
