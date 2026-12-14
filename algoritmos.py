@@ -31,5 +31,43 @@ def fifo(entrada: list) -> int:
 
     return page_faults
 
-def lru(entrada: list) -> list:
-   ; 
+def lru(entrada: list) -> int:
+    # Retorna 0 caso a lista de entrada esteja vazia.
+    if not entrada:
+        return 0
+
+    # O primeiro valor define a quantidade de quadros (capacidade da RAM).
+    tamanho_memoria = entrada[0]
+    # Os demais valores são a sequência de requisições de páginas.
+    requisicoes = entrada[1:]
+
+    if tamanho_memoria <= 0:
+        raise ValueError("O tamanho da memória deve ser maior que zero.")
+
+    page_faults = 0
+
+    # Dicionário nativo ordenado por ordem de inserção/acesso:
+    # - Primeira chave: menos recentemente usada (vítima)
+    # - Última chave: mais recentemente usada
+    memoria = {}
+
+    for requisicao in requisicoes:
+        # CASO 1: HIT 
+        if requisicao in memoria:
+            # Remove a chave da posição antiga e insere de volta no final
+            del memoria[requisicao]
+            memoria[requisicao] = None
+
+        # CASO 2: MISS
+        else:
+            page_faults += 1
+
+            # Se a memória estiver cheia, remove a primeira chave do dicionário
+            if len(memoria) == tamanho_memoria:
+                vitima = next(iter(memoria))
+                del memoria[vitima]
+
+            # Insere a nova página no final do dicionário
+            memoria[requisicao] = None
+
+    return page_faults 
