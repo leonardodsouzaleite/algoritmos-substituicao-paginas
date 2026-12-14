@@ -1,7 +1,7 @@
 #GRUPO: PEDRO FRANÇA NUNES MOREIRA E LEONARDO SOUZA LEITE
 import os
 import sys
-from algoritmos import fifo, lru
+from algoritmos import fifo, lru, otm
 
 
 # ==LEITURA DA ENTRADA==#
@@ -46,8 +46,9 @@ if __name__ == "__main__":
     requisicoes = tratar_entrada(linhas)
 
     fifo_page_faults = fifo(requisicoes)
+    otm_page_faults = otm(requisicoes)
     lru_page_faults = lru(requisicoes)
 
     print(f"FIFO {fifo_page_faults}")
-    print(f"OTM ")
+    print(f"OTM {otm_page_faults}")
     print(f"LRU {lru_page_faults}")
