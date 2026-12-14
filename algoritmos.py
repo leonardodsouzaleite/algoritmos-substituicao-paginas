@@ -73,41 +73,62 @@ def lru(entrada: list) -> int:
     return page_faults 
 
 def otm(entrada: list) -> int:
+    # Retorna 0 caso a lista de entrada esteja vazia.
     if not entrada:
         return 0
 
+    # O primeiro valor define a quantidade de quadros da memória.
     tamanho_memoria = entrada[0]
+    # Os demais valores são a sequência de requisições de páginas.
     requisicoes = entrada[1:]
 
+    # Garante que o tamanho da memória seja válido.
     if tamanho_memoria <= 0:
         raise ValueError("O tamanho da memória deve ser maior que zero.")
 
+    # Contador de faltas de página.
     page_faults = 0
+    # Lista que representa as páginas que estão carregadas na memória.
     memoria = []
 
+    """
+    O algoritmo Ótimo verifica quais páginas serão utilizadas novamente no futuro.
+    Quando a memória está cheia, substitui a página que vai demorar mais para ser utilizada,
+    ou que não será mais utilizada.
+    """
     for indice, requisicao in enumerate(requisicoes):
+        # Se a página já estiver na memória, não acontece uma falta de página.
         if requisicao in memoria:
             continue
 
+        # Caso a página não esteja na memória, conta uma falta de página.
         page_faults += 1
 
+        # Se ainda houver espaço, apenas adiciona a nova página.
         if len(memoria) < tamanho_memoria:
             memoria.append(requisicao)
         else:
+            # Pega apenas as requisições que ainda serão feitas.
             futuras = requisicoes[indice + 1:]
+            # Guarda a maior distância encontrada até a próxima utilização.
             distancia_vitima = -1
+            # Define inicialmente a primeira página como possível vítima.
             vitima = memoria[0]
 
+            # Verifica quando cada página que está na memória será utilizada novamente.
             for pagina in memoria:
+                # Se a página não aparecer mais, ela pode ser substituída.
                 if pagina not in futuras:
                     vitima = pagina
                     break
 
+                # Descobre em qual posição essa página aparece nas próximas requisições.
                 distancia = futuras.index(pagina)
                 if distancia > distancia_vitima:
                     distancia_vitima = distancia
                     vitima = pagina
 
+            # Substitui a página escolhida pela nova requisição.
             memoria[memoria.index(vitima)] = requisicao
 
     return page_faults
