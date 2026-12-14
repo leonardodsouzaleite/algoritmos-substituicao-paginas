@@ -71,3 +71,43 @@ def lru(entrada: list) -> int:
             memoria[requisicao] = None
 
     return page_faults 
+
+def otm(entrada: list) -> int:
+    if not entrada:
+        return 0
+
+    tamanho_memoria = entrada[0]
+    requisicoes = entrada[1:]
+
+    if tamanho_memoria <= 0:
+        raise ValueError("O tamanho da memória deve ser maior que zero.")
+
+    page_faults = 0
+    memoria = []
+
+    for indice, requisicao in enumerate(requisicoes):
+        if requisicao in memoria:
+            continue
+
+        page_faults += 1
+
+        if len(memoria) < tamanho_memoria:
+            memoria.append(requisicao)
+        else:
+            futuras = requisicoes[indice + 1:]
+            distancia_vitima = -1
+            vitima = memoria[0]
+
+            for pagina in memoria:
+                if pagina not in futuras:
+                    vitima = pagina
+                    break
+
+                distancia = futuras.index(pagina)
+                if distancia > distancia_vitima:
+                    distancia_vitima = distancia
+                    vitima = pagina
+
+            memoria[memoria.index(vitima)] = requisicao
+
+    return page_faults
